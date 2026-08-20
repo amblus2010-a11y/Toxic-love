@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toxic Love Calculator - Brutal Compatibility Test</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family: 'Segoe UI', sans-serif}
+body{background:#050505;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px;overflow-x:hidden}
+h1{font-size:2.8rem;font-weight:900;margin-top:10px;text-align:center;line-height:1}
+h1 span{color:#ff0055}
+.tag{background:#ff0055;color:#fff;padding:4px 10px;border-radius:20px;font-size:0.7rem;font-weight:800;letter-spacing:1px;margin-bottom:10px}
+.sub{color:#777;text-align:center;margin:15px 0 25px;max-width:400px}
+.card{background:#121212;border:1px solid #222;border-radius:24px;padding:24px;width:100%;max-width:420px}
+input{width:100%;background:#080808;border:1px solid #2a2a2a;padding:15px;border-radius:14px;color:#fff;font-size:1.1rem;margin-top:8px;text-align:center;font-weight:700}
+input:focus{border-color:#ff0055;outline:none}
+.vs{text-align:center;margin:15px 0;color:#333;font-weight:900;font-size:1.2rem}
+button.main{width:100%;background:#fff;color:#000;border:none;padding:18px;border-radius:14px;font-size:1.2rem;font-weight:900;margin-top:20px;cursor:pointer}
+button.main:active{transform:scale(0.98)}
+#result{display:none;width:100%;max-width:420px;margin-top:25px;text-align:center;animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+.circle{width:120px;height:120px;border-radius:50%;border:4px solid #ff0055;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:2.5rem;font-weight:900}
+#roast{margin-top:20px;background:#121212;border:1px solid #222;border-radius:20px;padding:20px;font-size:1.2rem;font-weight:600;line-height:1.4}
+.share{margin-top:15px;display:flex;gap:10px}
+.share button{flex:1;padding:13px;border-radius:12px;border:none;font-weight:800;cursor:pointer}
+#wa{background:#25D366;color:#fff}
+#copy{background:#222;color:#fff;border:1px solid #333!important}
+</style>
+</head>
+<body>
+
+<div class="tag">VIRAL IN KTU COLLEGES</div>
+<h1>TOXIC<br><span>LOVE</span> CALCULATOR</h1>
+<p class="sub">Enter 2 names. We’ll tell you the brutal truth why it will NEVER work.</p>
+
+<div class="card">
+  <input id="name1" placeholder="Your Name">
+  <div class="vs">+</div>
+  <input id="name2" placeholder="Crush / Friend Name">
+  <button class="main" onclick="calculate()">CHECK COMPATIBILITY 💀</button>
+</div>
+
+<div id="result">
+  <div class="circle" id="percent">7%</div>
+  <div id="roast"></div>
+  <div class="share">
+    <button id="wa" onclick="shareWA()">Share on WhatsApp</button>
+    <button id="copy" onclick="copyR()">Copy</button>
+  </div>
+</div>
+
+<script>
+const roasts = [
+  "{n1} + {n2} = 3% match. Even your phone chargers are more compatible.",
+  "{n1} loves {n2}, but {n2} loves literally anyone else. 5% sympathy score.",
+  "Compatibility: {p}%. Reason: {n1} is clingy and {n2} is already ignoring you.",
+  "{n1} and {n2}? Bro {n2} left you on delivered and you call it love?",
+  "Your love story will end faster than KTU server during results. {p}% only.",
+  "{n1} + {n2} = Disaster. Even your parents ship you with studies, not each other.",
+  "Bro thought {n2} likes him. {n2} thinks {n1} is just a free hotspot. {p}%",
+  "Chemistry? More like Physics - you both repel each other. {p}% match.",
+  "{n1} deserves better, {n2} deserves someone better. Win-win if you break up now.",
+  "7 billion people on earth and you chose {n2}? Your taste is as bad as your GPA."
+];
+
+function calculate(){
+  let n1 = document.getElementById('name1').value.trim() || "You";
+  let n2 = document.getElementById('name2').value.trim() || "Your Crush";
+  if(n1.length <2 || n2.length <2){alert("Enter both names bro");return;}
+  
+  // fake low percent for viral roast - always 2-19%
+  let p = Math.floor(Math.random()*17)+2;
+  document.getElementById('percent').innerText = p+"%";
+  let r = roasts[Math.floor(Math.random()*roasts.length)];
+  r = r.replaceAll("{n1}", n1).replaceAll("{n2}", n2).replaceAll("{p}", p+"%");
+  
+  document.getElementById('roast').innerText = r;
+  document.getElementById('result').style.display = "block";
+  document.getElementById('result').scrollIntoView({behavior:"smooth"});
+}
+
+function shareWA(){
+  let txt = document.getElementById('roast').innerText + "\n\nCheck yours: https://amblus2010-a11y.github.io/toxic-love/ 💀";
+  window.open("https://wa.me/?text="+encodeURIComponent(txt));
+}
+function copyR(){
+  let txt = document.getElementById('roast').innerText + "\n\nToxic Love Calculator - https://amblus2010-a11y.github.io/toxic-love/";
+  navigator.clipboard.writeText(txt);
+  document.getElementById('copy').innerText = "Copied!";
+  setTimeout(()=>document.getElementById('copy').innerText="Copy",1500);
+}
+</script>
+</body>
+</html>
