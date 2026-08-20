@@ -1,137 +1,95 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Toxic Compatibility - How Toxic Are You Two?</title>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toxic Compatibility - V4</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Inter:wght@600;800&display=swap');
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;color:#fff;font-family:'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px}
-.top{margin:12px 0;text-align:center}
-.top h1{font-family:'Black Han Sans',sans-serif;font-size:3.2rem;line-height:.9;letter-spacing:-2px}
-.top h1 i{color:#FF0040;font-style:normal}
-.badge{background:#FF0040;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:800;letter-spacing:1.5px;margin-bottom:12px;display:inline-block}
-.card{width:100%;max-width:420px;background:#111;border:1px solid #222;border-radius:28px;padding:22px;margin-top:10px}
-.label{font-size:11px;letter-spacing:2px;color:#666;font-weight:800;margin-top:12px}
-input,select{width:100%;background:#000;border:1.5px solid #222;border-radius:16px;padding:16px;color:#fff;font-size:18px;font-weight:800;text-align:center;margin-top:8px;outline:none}
-input:focus{border-color:#FF0040}
-.modes{display:flex;gap:8px;margin-top:14px}
-.modes button{flex:1;padding:10px;border-radius:12px;border:1px solid #222;background:#000;color:#666;font-weight:800;font-size:12px}
-.modes button.active{background:#fff;color:#000;border-color:#fff}
-.go{width:100%;background:#FF0040;color:#fff;border:none;padding:18px;border-radius:16px;font-family:'Black Han Sans';font-size:20px;margin-top:18px;cursor:pointer;letter-spacing:1px}
-#res{display:none;width:100%;max-width:420px;margin-top:20px}
-.roastCard{background:#fff;color:#000;border-radius:28px;padding:22px;position:relative;overflow:hidden}
-.roastCard:before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:#FF0040}
-.perc{font-family:'Black Han Sans';font-size:64px;line-height:1}
-.status{font-family:'Black Han Sans';font-size:22px;background:#000;color:#fff;display:inline-block;padding:4px 12px;border-radius:8px;margin:8px 0;transform:rotate(-1deg)}
-.roastText{font-size:19px;font-weight:800;line-height:1.25;margin-top:12px}
-.meta{margin-top:16px;display:flex;justify-content:space-between;color:#999;font-size:11px;font-weight:800;letter-spacing:1px}
-.actions{display:flex;gap:10px;margin-top:14px}
-.actions button{flex:1;padding:15px;border-radius:14px;border:none;font-weight:900;font-size:14px;cursor:pointer}
-#wa{background:#25D366;color:#fff}
-#dl{background:#111;color:#fff;border:1px solid #222}
-.counter{text-align:center;color:#444;font-size:11px;font-weight:800;letter-spacing:2px;margin-top:18px}
-</style>
-</head>
-<body>
-<div class="top">
-<div class="badge">USED BY 12,482 TOXIC PEOPLE TODAY</div>
-<h1>HOW <i>TOXIC</i><br>ARE YOU TWO?</h1>
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Inter:wght@800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#fff;font-family:'Inter',sans-serif;display:flex;flex-direction:column;align-items:center;padding:12px}
+.top{text-align:center;margin:8px}h1{font-family:'Black Han Sans';font-size:2.8rem;line-height:.9}h1 i{color:#FF0040;font-style:normal}
+.badge{background:#FF0040;padding:4px 10px;border-radius:100px;font-size:9px;font-weight:900;display:inline-block}
+.lang{display:flex;gap:5px;margin:10px}.lang button{background:#111;border:1px solid #222;color:#666;padding:7px 12px;border-radius:100px;font-weight:900;font-size:10px}.lang button.active{background:#fff;color:#000}
+.live{width:100%;max-width:420px;background:#111;border:1px dashed #333;border-radius:12px;padding:8px 12px;display:flex;gap:8px;overflow:hidden;font-size:11px;font-weight:800;color:#777;white-space:nowrap;margin-bottom:10px}
+.live span{animation:scroll 20s linear infinite}@keyframes scroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.card{width:100%;max-width:420px;background:#111;border:1px solid #222;border-radius:24px;padding:18px}
+.label{font-size:9px;letter-spacing:2px;color:#555;font-weight:900;margin-top:10px}
+input,select{width:100%;background:#000;border:1.5px solid #222;border-radius:14px;padding:14px;color:#fff;font-size:15px;font-weight:800;text-align:center;margin-top:6px}
+.photos{display:flex;gap:10px;margin-top:10px}.photos label{flex:1;background:#000;border:1.5px dashed #333;border-radius:14px;padding:20px;text-align:center;font-size:11px;font-weight:900;color:#555}
+.modes{display:flex;gap:6px;margin-top:10px}.modes button{flex:1;padding:9px;border-radius:10px;border:1px solid #222;background:#000;color:#666;font-weight:900;font-size:10px}.modes button.active{background:#fff;color:#000}
+.go{width:100%;background:#FF0040;color:#fff;border:none;padding:16px;border-radius:14px;font-family:'Black Han Sans';font-size:18px;margin-top:12px}
+#res{display:none;width:100%;max-width:420px;margin-top:14px}
+.roastCard{background:#fff;color:#000;border-radius:22px;padding:18px}
+.perc{font-family:'Black Han Sans';font-size:52px}.status{font-family:'Black Han Sans';font-size:18px;background:#000;color:#fff;display:inline-block;padding:3px 8px;border-radius:6px;margin:4px 0;transform:rotate(-1deg)}
+.roastText{font-size:16px;font-weight:800;line-height:1.3;margin-top:8px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.actions button{padding:13px;border-radius:12px;border:none;font-weight:900;font-size:12px}
+#wa{background:#25D366;color:#fff}#dl{background:#fff;color:#000;border:1px solid #000}
+#voice,#revenge{background:#111;color:#fff;border:1px solid #222}
+#secret{width:100%;margin-top:10px;background:#FF0040;color:#fff;border:none;padding:12px;border-radius:12px;font-weight:900}
+</style></head><body>
+<div class="top"><div class="badge">🔴 LIVE: 12,482 CHECKING NOW</div><h1>HOW <i>TOXIC</i> ARE YOU?</h1></div>
+<div class="lang">
+<button onclick="setLang(this,'en')" class="active">ENGLISH</button>
+<button onclick="setLang(this,'ml')">മലയാളം</button>
+<button onclick="setLang(this,'hi')">हिन्दी</button>
+<button onclick="setLang(this,'ta')">TAMIL</button>
 </div>
+<div class="live"><span>🔥 Ammu + Varun = 2% • Sneha + Rahul = 5% • Anjali + Amal = 4% • Priya + Karan = 3% • Zoya + Aman = 1% •</span></div>
 
 <div class="card">
-<div class="label">YOUR NAME</div>
-<input id="n1" placeholder="Amal">
-<div class="label">THEIR NAME</div>
-<input id="n2" placeholder="Anjali / Rahul / Bestie">
-
-<div class="label">RELATIONSHIP</div>
-<select id="rel">
-<option value="crush">Crush 😍</option>
-<option value="bf">BF / GF 💔</option>
-<option value="ex">Ex - Never Again 🚮</option>
-<option value="bestie">Bestie / Friend</option>
-<option value="enemy">Enemy / Situationship</option>
-</select>
-
-<div class="label">BRUTALITY</div>
-<div class="modes">
-<button onclick="setMode(this,'soft')" id="b-soft">SOFT</button>
-<button onclick="setMode(this,'brutal')" class="active" id="b-brutal">BRUTAL</button>
-<button onclick="setMode(this,'nuclear')" id="b-nuclear">NUCLEAR ☢️</button>
+<input id="n1" placeholder="Your Name">
+<input id="n2" placeholder="Their Name" style="margin-top:8px">
+<div class="photos">
+<label><input type="file" id="p1" accept="image/*" hidden onchange="loadPhoto(event,'p1d')">YOUR PHOTO<br><span id="p1d">📸</span></label>
+<label><input type="file" id="p2" accept="image/*" hidden onchange="loadPhoto(event,'p2d')">THEIR PHOTO<br><span id="p2d">📸</span></label>
 </div>
-
+<div class="label">BRUTALITY</div><div class="modes">
+<button onclick="setMode(this,'soft')">SOFT</button><button onclick="setMode(this,'brutal')" class="active">BRUTAL</button><button onclick="setMode(this,'nuclear')">NUCLEAR ☢️</button>
+</div>
 <button class="go" onclick="calc()">CHECK TOXICITY 💀</button>
 </div>
 
 <div id="res">
-<div class="roastCard" id="capture">
-<div class="perc" id="p">7%</div>
-<div class="status" id="s">SIDE PIECE ENERGY</div>
-<div class="roastText" id="r"></div>
-<div class="meta"><span>TOXIC-COMPATIBILITY.COM</span><span id="code">#TOXIC-4821</span></div>
-</div>
+<div class="roastCard" id="cap"><div class="perc" id="per">7%</div><div class="status" id="sta">TOXIC AF</div><div class="roastText" id="roa"></div><div style="margin-top:10px;font-size:9px;color:#999;font-weight:900">TOXIC-COMPATIBILITY.COM</div></div>
 <div class="actions">
-<button id="wa" onclick="shareWA()">WhatsApp</button>
-<button id="dl" onclick="copyTxt()">Copy Roast</button>
+<button id="wa" onclick="shareWA()">WhatsApp</button><button id="dl" onclick="downloadCard()">Download Card 📸</button>
+<button id="voice" onclick="speakRoast()">🔊 Voice Roast</button><button id="revenge" onclick="calc(true)">Revenge Harder 🔥</button>
 </div>
-<div class="counter">+ 1,204 people checked this couple today • brutal since 2026</div>
+<button id="secret" onclick="makeSecret()">Send Secret Link to Them 🤫</button>
 </div>
+<canvas id="c" width="1080" height="1920" style="display:none"></canvas>
 
 <script>
-let mode='brutal';
-function setMode(el,m){mode=m;document.querySelectorAll('.modes button').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
-
-const data = {
-soft: [
-"{n1} + {n2} = cute but {n2} definitely has better options. {per}% compatible.",
-"{n1} thinks it's love, {n2} thinks it's friendship. Classic {per}% story.",
-"Not toxic, just... boring. {n1} and {n2} would last 2 weeks max. {per}%"
-],
-brutal: [
-"{n1} + {n2} = {per}% - {n2} replies out of boredom, not love. Get a clue.",
-"Title: EMOTIONAL DUSTBIN. {n1} is always there for {n2}, {n2} is never there for {n1}.",
-"{n1} loves {n2} more than {n2} loves their phone. And {n2} LOVES their phone. {per}%",
-"{n1} + {n2}? Bro {n2} left you on delivered 3 days ago and you're calculating %?",
-"Compatibility {per}%: {n1} is wifey material, {n2} is still playing field. L move.",
-"{n1} deserves better. {n2} deserves a reality check. {per}% disaster."
-],
-nuclear: [
-"{n1} + {n2} = {per}% - {n2} uses {n1} for notes / money / free rides only. You are an ATM.",
-"Entha {n1}, {n2} ninakku kitilla. {n2} is out of your league, out of your caste, out of your life. {per}%",
-"{n1} ne {n2} ghost adikkum, nee status vekkum. Full clown behavior. {per}% clownery.",
-"{n2} thinks {n1} is annoying. {n1} thinks it's soulmates. {per}% delusional."
-]
+let mode='brutal', lang='en', img1=null, img2=null, lastRoast='';
+const DB={
+en:{soft:["{n1} + {n2} = {per}% - cute but {n2} has better options"],brutal:["{n1} + {n2} = {per}% - {n2} replies out of boredom, not love.","{n1} + {n2}? Bro {n2} left you on delivered 3 days ago. {per}%","{n1} is wifey material, {n2} is playing field. {per}% L"],nuclear:["{n1} + {n2} = {per}% - {n2} uses {n1} as ATM only.","{n1} deserves better, {n2} deserves reality check. {per}%"]},
+ml:{soft:["{n1} + {n2} = {per}% - cute aanu, {n2} nu vere ishtam undu"],brutal:["{n1} + {n2} = {per}% - {n2} bore adichappo reply, sneham alla","{n1} ne {n2} ghost adikkum, nee status vekkum. {per}%","Entha {n1}, {n2} ninakku kittilla. {per}%"],nuclear:["{n2} ninne ATM aayi use cheyyunnu {n1}. {per}%","Poda {n1}, {n2} ninnodu samsarikkunnathu periya karyam. {per}%"]},
+hi:{soft:["{n1} + {n2} = {per}% - cute hai par better options hai"],brutal:["{n1} + {n2} = {per}% - {n2} bore hoke reply karta hai","{n1} + {n2}? {n2} ne 3 din se seen pe choda hai {per}%","One-sided hai {n1}, {n2} ko farak nahi {per}%"],nuclear:["{n2} tujhe ATM samajhta hai {n1} {per}%","Aukaat se bahar hai {n2} tere liye {per}%"]},
+ta:{soft:["{n1} + {n2} = {per}% - cute than, vera option irukku"],brutal:["{n1} + {n2} = {per}% - {n2} bore adikama reply panra","{n1} + {n2}? {n2} 3 naala seen la potrukku {per}%"],nuclear:["{n2} unna ATM maari use panra {n1} {per}%","Dei {n1}, {n2} unakku kedaikathu {per}%"]}
 };
-
-const titles = ["SIDE PIECE ENERGY","CHARITY CASE","DELUSIONAL DUO","RED FLAG PARADE","FREE WIFI LOVE","EMOTIONAL DAMAGE","BREAKUP IN 3...2...","NOT EVEN FRIENDS"];
-
-function calc(){
-let a=document.getElementById('n1').value.trim()||"You";
-let b=document.getElementById('n2').value.trim()||"Them";
-if(a.length<1||b.length<1)return alert("Enter names bro");
-let per=Math.floor(Math.random()*19)+1;
-let list=data[mode];
-let t=list[Math.floor(Math.random()*list.length)].replaceAll("{n1}",a).replaceAll("{n2}",b).replaceAll("{per}",per+"%");
-document.getElementById('p').innerText=per+"%";
-document.getElementById('s').innerText=titles[Math.floor(Math.random()*titles.length)];
-document.getElementById('r').innerText=t;
-document.getElementById('code').innerText="#TOXIC-"+Math.floor(Math.random()*9000+1000);
-document.getElementById('res').style.display='block';
-document.getElementById('res').scrollIntoView({behavior:'smooth'});
-navigator.vibrate&&navigator.vibrate([80,40,80]);
+const titles=["SIDE PIECE","RED FLAG","TOXIC AF","CLown ENERGY","CHARITY CASE","BREAKUP SOON"];
+function setLang(el,l){lang=l;document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+function setMode(el,m){mode=m;document.querySelectorAll('.modes button').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+function loadPhoto(e,id){let r=new FileReader();r.onload=function(){if(id=='p1d'){img1=r.result;document.getElementById(id).innerText="✅"}else{img2=r.result;document.getElementById(id).innerText="✅"}};r.readAsDataURL(e.target.files[0])}
+function calc(revenge=false){
+let a=document.getElementById('n1').value.trim()||"You", b=document.getElementById('n2').value.trim()||"Them";
+let per=revenge?Math.floor(Math.random()*5)+1:Math.floor(Math.random()*19)+1;
+let list=DB[lang][mode];let t=list[Math.floor(Math.random()*list.length)].replaceAll("{n1}",a).replaceAll("{n2}",b).replaceAll("{per}",per+"%");
+lastRoast=t;document.getElementById('per').innerText=per+"%";document.getElementById('sta').innerText=titles[Math.floor(Math.random()*titles.length)];document.getElementById('roa').innerText=t;
+document.getElementById('res').style.display='block';document.getElementById('res').scrollIntoView({behavior:'smooth'});
 }
-
-function shareWA(){
-let txt=document.getElementById('r').innerText+"\n\nCheck your toxic %: https://amblus2010-a11y.github.io/-TOXIC-COMPATIBILITY-CALCULATOR-/ 💀";
-window.open("https://wa.me/?text="+encodeURIComponent(txt));
+function speakRoast(){let u=new SpeechSynthesisUtterance(lastRoast);u.lang= lang=='ml'?'ml-IN':lang=='hi'?'hi-IN':lang=='ta'?'ta-IN':'en-US';u.rate=1.1;speechSynthesis.speak(u)}
+function shareWA(){let txt=lastRoast+"\n\nCheck yours: "+location.href;window.open("https://wa.me/?text="+encodeURIComponent(txt))}
+function makeSecret(){let n2=document.getElementById('n2').value||"Them";let link=location.href+"#secret="+btoa(lastRoast).slice(0,20);prompt("Copy this secret link and send to "+n2+" - They will see roast without knowing you sent it:",link)}
+function downloadCard(){
+let canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
+ctx.fillStyle='#fff';ctx.fillRect(0,0,1080,1920);
+ctx.fillStyle='#FF0040';ctx.fillRect(0,0,1080,30);
+ctx.fillStyle='#000';ctx.font='900 120px Black Han Sans';ctx.fillText(document.getElementById('per').innerText,60,200);
+ctx.font='900 60px Inter';ctx.fillStyle='#fff';ctx.fillRect(60,240,400,70);ctx.fillStyle='#000';ctx.fillText(document.getElementById('sta').innerText,80,290);
+let drawImg=(src,x,y)=>{return new Promise(res=>{if(!src)return res();let im=new Image();im.onload=()=>{ctx.save();ctx.beginPath();ctx.arc(x+150,y+150,150,0,Math.PI*2);ctx.clip();ctx.drawImage(im,x,y,300,300);ctx.restore();res()};im.src=src})};
+Promise.all([drawImg(img1,60,400),drawImg(img2,400,400)]).then(()=>{
+ctx.fillStyle='#000';ctx.font='800 42px Inter';let words=lastRoast;let lines=words.match(/.{1,35}(\s|$)/g);let yy=800;lines.forEach(l=>{ctx.fillText(l,60,yy);yy+=60});
+ctx.font='900 30px Inter';ctx.fillStyle='#999';ctx.fillText('TOXIC-COMPATIBILITY.COM',60,1800);
+let a=document.createElement('a');a.download='toxic-card.png';a.href=canvas.toDataURL();a.click();
+});
 }
-function copyTxt(){
-let txt=document.getElementById('r').innerText+"\n\ntoxic-compatibility.com";
-navigator.clipboard.writeText(txt);
-alert("Copied! Paste on Insta story 💀");
-}
-</script>
-</body>
-</html>
+</script></body></html>
